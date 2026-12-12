@@ -1,3 +1,5 @@
+> **Modified version.** This is a modified copy of [fallout2-ce/fallout2-ce](https://github.com/fallout2-ce/fallout2-ce), kept to develop controller support. It is not the official project. See [docs/CONTROLLER.md](docs/CONTROLLER.md). The original [license](LICENSE.md) applies: free, non-commercial use only.
+
 # Fallout 2: Community Engine
 
 Fallout 2:CE is a fully working re-implementation of the classic Fallout engine, optimized for a hassle-free experience on multiple platforms, including Windows, Mac, iOS, Android, and Linux.  It provides high resolution support, quality-of-life improvements, and dozens upon dozens of bug fixes.
