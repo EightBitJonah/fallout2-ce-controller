@@ -14,7 +14,7 @@ use in `src/`). Reading a controller needs engine changes, so the work lives in 
 
 - `upstream` = https://github.com/fallout2-ce/fallout2-ce, starting commit `6f5831ad`. This is the actively
   developed fork. The original alexbatalov/fallout2-ce repo was last pushed in February 2025.
-- `origin` = this private repo. GitHub cannot make a private fork of a public repo, so this is a
+- `origin` = this repo. It began private, and GitHub cannot make a private fork of a public repo, so it is a
   standalone repo with upstream's history.
 - Pushing to `upstream` is disabled in the original local checkout, to avoid accidents.
 - GitHub Actions is turned off for this repo, because upstream's build and release workflows came along
