@@ -431,6 +431,7 @@ void initSettingsRegistry(bool isMapper)
     SETTING_P(loot_snap_distance, clamp(1, 50));
     SETTING(loot_skip_empty);
     SETTING(b_close_all);
+    SETTING(on_screen_keyboard);
     SETTING(touchpad_enabled);
     SETTING_P(touch_sensitivity, clamp(0.01, 10.0));
     SETTING_P(touch_accel, clamp(0.0, 1.0));

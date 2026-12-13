@@ -327,6 +327,7 @@ struct GamepadSettings {
     int loot_snap_distance = 20;
     bool loot_skip_empty = true;
     bool b_close_all = false;
+    bool on_screen_keyboard = true;
     bool touchpad_enabled = true;
     double touch_sensitivity = 0.25;
     double touch_accel = 0.001;

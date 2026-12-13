@@ -39,7 +39,9 @@ void _GNW95_process_message();
 void _GNW95_clear_time_stamps();
 void _GNW95_lost_focus();
 
-void beginTextInput();
+// Brackets a text prompt. `win` is the prompt's window and `textIsEmpty` tells
+// whether it starts out blank; both only affect the controller keyboard.
+void beginTextInput(int win = -1, bool textIsEmpty = false);
 void endTextInput();
 
 } // namespace fallout

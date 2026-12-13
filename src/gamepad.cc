@@ -14,6 +14,7 @@
 #include "game.h"
 #include "game_mouse.h"
 #include "gamepad_combat_assist.h"
+#include "gamepad_keyboard.h"
 #include "input.h"
 #include "interface.h"
 #include "item.h"
@@ -702,6 +703,14 @@ void gamepadPoll(int* wheelX, int* wheelY)
         if (!anyPressed) {
             s_swallowButtonsUntilRelease = false;
         }
+        // Keep the cursor still too while a text prompt waits for the release.
+        if (gamepadKeyboardIsOpen()) {
+            return;
+        }
+    } else if (gamepadKeyboardIsOpen()) {
+        // A text prompt owns the controller: no cursor, shortcuts or scrolling.
+        gamepadKeyboardPoll(g_gamepad);
+        return;
     } else {
         const struct {
             SDL_GameControllerButton button;

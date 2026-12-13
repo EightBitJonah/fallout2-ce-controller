@@ -11,6 +11,7 @@
 #include "draw.h"
 #include "game.h"
 #include "game_speed.h"
+#include "gamepad_keyboard.h"
 #include "kb.h"
 #include "memory.h"
 #include "mouse.h"
@@ -1162,14 +1163,19 @@ void _GNW95_lost_focus()
     }
 }
 
-void beginTextInput()
+void beginTextInput(int win, bool textIsEmpty)
 {
+    gamepadKeyboardOpen(win, textIsEmpty);
+
+    // Don't let the system open a second on-screen keyboard over ours.
+    SDL_SetHint("SDL_ENABLE_SCREEN_KEYBOARD", gamepadKeyboardIsOpen() ? "0" : "1");
     SDL_StartTextInput();
 }
 
 void endTextInput()
 {
     SDL_StopTextInput();
+    gamepadKeyboardClose();
 }
 
 } // namespace fallout

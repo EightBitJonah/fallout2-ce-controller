@@ -138,6 +138,8 @@ set(FALLOUT_ENGINE_SOURCES
     "src/gamepad.h"
     "src/gamepad_combat_assist.cc"
     "src/gamepad_combat_assist.h"
+    "src/gamepad_keyboard.cc"
+    "src/gamepad_keyboard.h"
     "src/geometry.cc"
     "src/geometry.h"
     "src/graph_lib.cc"

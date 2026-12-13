@@ -459,7 +459,7 @@ int runTextInput(int win, std::string& text, int maxLength, int x, int y,
     redrawText();
     scheduler.presentNow();
 
-    beginTextInput();
+    beginTextInput(win, text.empty());
 
     int keyPressCount = 0;
     int rc = 1;
@@ -1090,7 +1090,7 @@ int showSaveFileDialog(char* title, char** fileList, char* dest, int fileListLen
 
     windowRefresh(ctx.window.get());
 
-    beginTextInput();
+    beginTextInput(ctx.window.get(), fileNameCopyLength == 0);
 
     unsigned int lastBlinkTime = getTicks();
     bool blink = false;
