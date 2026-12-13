@@ -1084,7 +1084,8 @@ void gamepadPoll(int* wheelX, int* wheelY)
             int ticksY = static_cast<int>(scrollAccY);
             if (ticksX != 0 || ticksY != 0) {
                 *wheelX += ticksX;
-                *wheelY += ticksY;
+                // Stick down is positive, but a positive wheel delta scrolls up.
+                *wheelY -= ticksY;
                 scrollAccX -= static_cast<float>(ticksX);
                 scrollAccY -= static_cast<float>(ticksY);
             }
