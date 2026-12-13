@@ -2,8 +2,8 @@
 
 Goal: make Fallout 2 Community Edition playable with a gamepad, without a mouse or keyboard.
 
-Status (2026-12-12): repo created. **No controller code has been written or merged yet**, and nothing
-has been built from this checkout.
+Status (2026-12-12): PR #879 is merged, with two fixes on top. It builds and passed the off-screen tests
+below. **Not yet played with a real controller.**
 
 ## Why this is a source fork and not a data mod
 
@@ -22,31 +22,48 @@ use in `src/`). Reading a controller needs engine changes, so the work lives in 
 
 Getting upstream changes: `git fetch upstream && git merge upstream/main`
 
-## Existing work: upstream PR #879
+## What this is built on: upstream PR #879
 
-https://github.com/fallout2-ce/fallout2-ce/pull/879 by jaca772 is open and unreviewed, and already adds
-SDL2 controller support (about 2,000 lines). Read it before writing anything new.
+https://github.com/fallout2-ce/fallout2-ce/pull/879 by jaca772, merged with its original commits and
+author (head `56159326`). Decision (2026-12-12): build on it and not write our own, since it covers most of
+the goal. If upstream merges or updates it, expect to reconcile.
 
-Its description claims: stick cursor, direct walking, camera panning, target cycling and called shots,
-loot snapping, one-button reload, action menu on the D-pad, touchpad, and button mapping in a
-`[gamepad]` section of `fallout2.cfg`. None of this has been tested here.
-
-Gaps its author lists:
-
-- No on-screen keyboard (naming a character or save needs a keyboard).
-- Melee auto-approach only works with enough AP to walk and also attack.
-- Camera centering needs work on small maps.
-
-Head commit when checked: `56159326`. A trial merge into `6f5831ad` conflicts in `src/main.cc` and `src/dinput.cc`.
-Fetch it with: `git fetch upstream pull/879/head:refs/remotes/upstream/pr-879`
+- `src/gamepad.cc`: controller reading, virtual cursor, sticks, buttons, target snapping.
+- `src/gamepad_combat_assist.cc`: target and loot lists, called shots, melee approach.
+- `[gamepad]` in `fallout2.cfg`: all settings, documented in `files/fallout2.cfg`.
 
 An older attempt, alexbatalov/fallout2-ce PR #515, was closed. It mixed controller support into an
 original Xbox port.
 
-## Open decision
+## Our changes on top
 
-Build on PR #879 (keeping its commits and author credit), or write our own input layer. Recommendation:
-build on #879 and fill its gaps, since it covers most of the goal already.
+1. **Cursor drawn in the top-left corner** (in the merge commit, `src/dinput.cc`). After the PR was written,
+   upstream began drawing the cursor between game updates, from `mouseDeviceSamplePosition()`. In fullscreen
+   that returned mouse *movement*, which was then used as a *position* while the controller owned the cursor.
+   It now returns the controller's cursor. Git reported no conflict for this function, so check it again
+   after upstream merges.
+2. **Right stick scrolled menus backwards** (`src/gamepad.cc`). Stick down is positive, but a positive wheel
+   value means scroll up.
+
+Both were confirmed by running a build without them: the fault appears, and goes away with the fix.
+
+## Tested off-screen with a simulated controller
+
+Rig: `tools/controller-test/README.md`.
+
+Worked: cursor on both sticks, camera panning, A to walk, X inventory, Y character sheet, LB Skilldex, Back
+Pip-Boy, B to close, stick scrolling, RS to start and end combat, LT target lock, A to attack, LT+RT+A called
+shot, B to cancel it, skipping the opening movies, `walk` stick mode.
+
+Not tested: a real controller, Steam Input, cycling between several targets, loot snapping (LT+LB), reload,
+swapping hands, the hold-A action menu, barter, dialogue, the world map, touchpads, long play.
+
+## Known gaps
+
+- No on-screen keyboard, so naming a character or a save needs a keyboard.
+- `world_left_stick=walk` (not the default): on small maps you can walk past the visible edge, out of sight.
+  Seen outside the Temple of Trials. The camera stops at the map edge but the character does not.
+- Melee auto-approach only works with enough AP to walk and also attack (from the PR author).
 
 ## Rules
 

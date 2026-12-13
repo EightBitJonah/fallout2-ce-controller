@@ -1,4 +1,4 @@
-> **Modified version.** This is a modified copy of [fallout2-ce/fallout2-ce](https://github.com/fallout2-ce/fallout2-ce), kept to develop controller support. It is not the official project. See [docs/CONTROLLER.md](docs/CONTROLLER.md). The original [license](LICENSE.md) applies: free, non-commercial use only.
+> **Modified version.** This is a modified copy of [fallout2-ce/fallout2-ce](https://github.com/fallout2-ce/fallout2-ce), kept to develop controller support. It is not the official project. See [docs/CONTROLLER.md](docs/CONTROLLER.md). Controller code is based on [PR #879](https://github.com/fallout2-ce/fallout2-ce/pull/879) by jaca772. The original [license](LICENSE.md) applies: free, non-commercial use only.
 
 # Fallout 2: Community Engine
 

@@ -1,0 +1,2 @@
+FROM docker.io/library/ubuntu:22.04
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential cmake ninja-build libsdl2-dev zlib1g-dev git ca-certificates xvfb imagemagick x11-utils xdotool gdb python3 openbox
