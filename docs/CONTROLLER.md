@@ -3,7 +3,7 @@
 Goal: make Fallout 2 Community Edition playable with a gamepad, without a mouse or keyboard.
 
 Status (2026-12-12): PR #879 is merged, with two fixes and an on-screen keyboard on top. It builds and passed the off-screen tests
-below. **Not yet played with a real controller.**
+below. Also played with a real Steam Controller through Steam Input on SteamOS: works well.
 
 ## Why this is a source fork and not a data mod
 
@@ -68,7 +68,7 @@ Worked: cursor on both sticks, camera panning, A to walk, X inventory, Y charact
 Pip-Boy, B to close, stick scrolling, RS to start and end combat, LT target lock, A to attack, LT+RT+A called
 shot, B to cancel it, skipping the opening movies, `walk` stick mode, and all three keyboard prompts (typing, shift, erase, done, cancel).
 
-Not tested: a real controller, Steam Input, cycling between several targets, loot snapping (LT+LB), reload,
+Not specifically tested: cycling between several targets, loot snapping (LT+LB), reload,
 swapping hands, the hold-A action menu, barter, dialogue, the world map, touchpads, long play.
 
 ## Known gaps
