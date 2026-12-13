@@ -64,6 +64,10 @@ static constexpr int REFRESH_BOTH_CURSORS = REFRESH_BOUNCING_CURSOR | REFRESH_HE
 // 0x518BF8 gmouse_initialized
 static bool gGameMouseInitialized = false;
 
+// True while the hold-button action menu (Talk/Look/Use/...) modal loop is up,
+// so the gamepad code can drive its cursor-Y navigation with the D-pad.
+bool gGameMouseActionMenuActive = false;
+
 // 0x518BFC gmouse_enabled
 static bool _gmouse_enabled = false;
 
@@ -1281,6 +1285,7 @@ void _gmouse_handle_event(int mouseX, int mouseY, MouseButtonEvent mouseEvent)
 
                     int newMouseY = mouseY;
                     int actionIndex = 0;
+                    gGameMouseActionMenuActive = true;
                     while ((mouseGetEvent() & MouseButtonEvent::LeftButtonUp) == MouseButtonEvent::None) {
                         inputGetInput();
 
@@ -1309,6 +1314,7 @@ void _gmouse_handle_event(int mouseX, int mouseY, MouseButtonEvent mouseEvent)
 
                         scheduler.finishUpdate();
                     }
+                    gGameMouseActionMenuActive = false;
 
                     isoEnable();
 

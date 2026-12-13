@@ -21,6 +21,7 @@
 #include "game_movie.h"
 #include "game_sound.h"
 #include "game_speed.h"
+#include "gamepad.h"
 #include "input.h"
 #include "kb.h"
 #include "loadsave.h"
@@ -422,6 +423,9 @@ static void mainLoop()
 
     while (_game_user_wants_to_quit == GAME_QUIT_REQUEST_NONE) {
         int keyCode = inputGetInput();
+
+        gamepadProcessPendingActions();
+        gamepadWorldMove();
 
         // SFALL: MainLoopHook.
         sfall_gl_scr_process_main();
